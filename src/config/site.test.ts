@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  buildMailtoUrl,
+  buildGmailComposeUrl,
   buildTelUrl,
   buildWhatsAppUrl,
   sanitizePhoneNumber,
@@ -28,18 +28,22 @@ test('buildWhatsAppUrl handles bare 10-digit Nepal numbers and encoded text', ()
   );
 });
 
-test('buildMailtoUrl encodes subject safely and trims email', () => {
+test('buildGmailComposeUrl builds a direct Gmail compose link with trimmed email and subject', () => {
+  const withoutSubject = buildGmailComposeUrl('  supportktm@gmail.com  ');
   assert.equal(
-    buildMailtoUrl('  supportktm@gmail.com  '),
-    'mailto:supportktm@gmail.com'
+    withoutSubject,
+    'https://mail.google.com/mail/?view=cm&fs=1&to=supportktm%40gmail.com'
   );
+
+  const withSubject = buildGmailComposeUrl('supportktm@gmail.com', 'Help & Billing');
   assert.equal(
-    buildMailtoUrl('supportktm@gmail.com', 'Help & Billing'),
-    'mailto:supportktm@gmail.com?subject=Help%20%26%20Billing'
+    withSubject,
+    'https://mail.google.com/mail/?view=cm&fs=1&to=supportktm%40gmail.com&su=Help+%26+Billing'
   );
 });
 
 test('SITE_CONFIG contains verified KTM Support contact details, map, and socials', () => {
+  assert.equal(SITE_CONFIG.companyLegalName, 'Syneo Labs Pvt. Ltd.');
   assert.equal(SITE_CONFIG.whatsappDisplay, '+977 9848502505');
   assert.equal(SITE_CONFIG.phoneDisplay, '+977 01-4546800');
   assert.equal(SITE_CONFIG.email, 'supportktm@gmail.com');

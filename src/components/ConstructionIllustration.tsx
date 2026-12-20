@@ -17,16 +17,6 @@ export function ConstructionIllustration() {
           <clipPath id="tape-clip">
             <rect x="200" y="271" width="292" height="24" />
           </clipPath>
-          <pattern
-            id="hazard-stripes"
-            width="28"
-            height="28"
-            patternUnits="userSpaceOnUse"
-            patternTransform="rotate(28)"
-          >
-            <rect width="28" height="28" fill="#FFD019" />
-            <rect width="12" height="28" fill="#151B44" />
-          </pattern>
         </defs>
 
         {/* Soft ground elliptical shadow */}
@@ -152,9 +142,21 @@ export function ConstructionIllustration() {
           {/* Webcam dot */}
           <circle cx="346" cy="193.5" r="2" fill="#5D69B8" />
 
-          {/* Caution hazard stripe banner stretched across the laptop */}
+          {/* Caution hazard stripe banner stretched across the laptop (scrolls seamlessly) */}
           <g clipPath="url(#tape-clip)">
-            <rect x="196" y="271" width="300" height="24" fill="url(#hazard-stripes)" />
+            <rect x="196" y="271" width="300" height="24" fill="#FFD019" />
+            <g className="animate-tape-scroll">
+              {Array.from({ length: 13 }, (_, idx) => {
+                const x = 136 + idx * 32;
+                return (
+                  <polygon
+                    key={x}
+                    points={`${x + 12},271 ${x + 27},271 ${x + 15},295 ${x},295`}
+                    fill="#151B44"
+                  />
+                );
+              })}
+            </g>
           </g>
           {/* Top & bottom thin border shadow on hazard tape */}
           <line x1="186" y1="271" x2="506" y2="271" stroke="#EAB308" strokeWidth="1.5" />

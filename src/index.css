@@ -69,6 +69,15 @@
   }
 }
 
+@keyframes tape-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(32px);
+  }
+}
+
 .animate-sign-sway {
   transform-box: view-box;
   transform-origin: 392px 154px;
@@ -79,8 +88,13 @@
   animation: float-gentle 3.6s ease-in-out infinite;
 }
 
+.animate-tape-scroll {
+  animation: tape-scroll 1.35s linear infinite;
+}
+
 body[data-modal-open='true'] .animate-sign-sway,
-body[data-modal-open='true'] .animate-worker-bob {
+body[data-modal-open='true'] .animate-worker-bob,
+body[data-modal-open='true'] .animate-tape-scroll {
   animation-play-state: paused;
 }
 
@@ -95,6 +109,7 @@ body[data-modal-open='true'] .animate-worker-bob {
 @media (prefers-reduced-motion: reduce) {
   .animate-sign-sway,
   .animate-worker-bob,
+  .animate-tape-scroll,
   .animate-modal-in,
   .animate-backdrop-in {
     animation: none;

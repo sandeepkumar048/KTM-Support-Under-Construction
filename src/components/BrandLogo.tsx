@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { SITE_CONFIG } from '../config/site';
 
-const LOGO_SRC = '/assets/aistudio/ktm_c5476fe7.png';
+const LOGO_SRC = `${import.meta.env.BASE_URL}assets/aistudio/ktm_c5476fe7.png`;
 
 export function BrandLogo() {
   const [hasError, setHasError] = useState(false);

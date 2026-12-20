@@ -1,6 +1,7 @@
 export interface SiteConfig {
   brandName: string;
   brandWordmark: string;
+  companyLegalName: string;
   headline: string;
   subheadline: string;
   description: string;
@@ -26,6 +27,7 @@ export interface SiteConfig {
 export const SITE_CONFIG: SiteConfig = {
   brandName: 'KTM Support',
   brandWordmark: 'KTM SUPPORT',
+  companyLegalName: 'Syneo Labs Pvt. Ltd.',
   headline: 'Oops!',
   subheadline: 'Under construction',
   description:
@@ -80,11 +82,14 @@ export function buildWhatsAppUrl(phone: string, message?: string): string {
   return `${baseUrl}?text=${encodeURIComponent(message.trim())}`;
 }
 
-export function buildMailtoUrl(email: string, subject?: string): string {
-  const trimmedEmail = email.trim();
-  const baseUrl = `mailto:${trimmedEmail}`;
-  if (!subject || !subject.trim()) {
-    return baseUrl;
+export function buildGmailComposeUrl(email: string, subject?: string): string {
+  const params = new URLSearchParams({
+    view: 'cm',
+    fs: '1',
+    to: email.trim(),
+  });
+  if (subject && subject.trim()) {
+    params.set('su', subject.trim());
   }
-  return `${baseUrl}?subject=${encodeURIComponent(subject.trim())}`;
+  return `https://mail.google.com/mail/?${params.toString()}`;
 }
