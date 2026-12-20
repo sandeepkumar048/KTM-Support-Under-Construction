@@ -1,0 +1,6 @@
+{
+  "name": "KTM Support",
+  "description": "Under construction page for KTM Support with quick WhatsApp and email contact options.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
