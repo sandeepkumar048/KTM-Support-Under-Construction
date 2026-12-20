@@ -27,7 +27,7 @@ export interface SiteConfig {
 export const SITE_CONFIG: SiteConfig = {
   brandName: 'KTM Support',
   brandWordmark: 'KTM SUPPORT',
-  companyLegalName: 'Syneo Labs Pvt. Ltd.',
+  companyLegalName: 'KTM Support PVT. LTD.',
   headline: 'Oops!',
   subheadline: 'Under construction',
   description:
